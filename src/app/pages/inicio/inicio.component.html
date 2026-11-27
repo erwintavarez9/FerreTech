@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>FerreTech</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>¡Hola, Maestro Erwin!</h2>
+  <p>Busca tus herramientas y materiales. Mantén presionada una oferta para ver opciones.</p>
+
+  @for (o of ofertas; track o.titulo) {
+    <ion-card
+      (mousedown)="iniciarPresion(o.titulo)"
+      (mouseup)="terminarPresion()"
+      (mouseleave)="terminarPresion()"
+      (touchstart)="iniciarPresion(o.titulo)"
+      (touchend)="terminarPresion()"
+      (touchmove)="terminarPresion()">
+      <ion-card-header>
+        <ion-card-subtitle>Oferta de la semana</ion-card-subtitle>
+        <ion-card-title>{{ o.titulo }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>{{ o.detalle }}</ion-card-content>
+    </ion-card>
+  }
+
+  <ion-action-sheet
+    [isOpen]="menuAbierto"
+    [header]="ofertaSeleccionada"
+    [buttons]="botones"
+    (didDismiss)="menuAbierto = false">
+  </ion-action-sheet>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="irAlCarrito()">
+      <ion-icon name="cart-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mi Carrito ({{ productos.length }})</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    @for (p of productos; track p.id) {
+      <ion-item-sliding>
+        <ion-item>
+          <ion-label>
+            <h2>{{ p.nombre }}</h2>
+            <p>RD$ {{ p.precio }} x {{ p.cantidad }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="eliminar(p.id)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    }
+  </ion-list>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Resumen</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Subtotal: RD$ {{ subtotal }}</p>
+      <p>Envío: RD$ {{ productos.length ? envio : 0 }}</p>
+      <p><strong>Total a pagar: RD$ {{ total }}</strong></p>
+      <ion-button expand="block">Confirmar y pagar</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

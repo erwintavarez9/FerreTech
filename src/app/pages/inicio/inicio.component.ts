@@ -7,6 +7,7 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { cartOutline } from 'ionicons/icons';
+import { EstadoRedComponent } from '../../components/estado-red/estado-red.component';
 
 @Component({
   selector: 'app-inicio',
@@ -15,7 +16,7 @@ import { cartOutline } from 'ionicons/icons';
   imports: [
     IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent,
     IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent,
-    IonFab, IonFabButton, IonIcon, IonActionSheet,
+    IonFab, IonFabButton, IonIcon, IonActionSheet, EstadoRedComponent,
   ],
 })
 export class InicioComponent {

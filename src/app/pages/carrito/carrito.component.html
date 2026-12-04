@@ -7,6 +7,8 @@
   </ion-toolbar>
 </ion-header>
 
+<app-estado-red></app-estado-red>
+
 <ion-content>
   <ion-list>
     @for (p of productos; track p.id) {
@@ -34,7 +36,22 @@
       <p>Subtotal: RD$ {{ subtotal }}</p>
       <p>Envío: RD$ {{ productos.length ? envio : 0 }}</p>
       <p><strong>Total a pagar: RD$ {{ total }}</strong></p>
-      <ion-button expand="block">Confirmar y pagar</ion-button>
+
+      <ion-button
+        expand="block"
+        [disabled]="productos.length === 0"
+        (click)="confirmar()"
+      >
+        Confirmar y pagar
+      </ion-button>
+
+      @if (pedidos.mensaje()) {
+        <p><strong>{{ pedidos.mensaje() }}</strong></p>
+      }
+
+      @if (pedidos.pendientes().length > 0) {
+        <p>Pedidos pendientes de sincronizar: {{ pedidos.pendientes().length }}</p>
+      }
     </ion-card-content>
   </ion-card>
 </ion-content>
